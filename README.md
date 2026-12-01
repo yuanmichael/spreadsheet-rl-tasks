@@ -4,22 +4,22 @@ Waverly was founded by a former Finance professional who worked for 5 years at G
 
 ## TLDR
 
-- **161 graded tasks across 14 task families** on two real-style (anonymized) PE LBO models. Orion: 35 tabs, ~72,000 formulas. Kestrel: 19 tabs, ~43,000 formulas. Both run three operating cases and carry the pre-existing defects a real deal model has.
-- **Claude Opus 5.5 (Claude Code, medium effort) passes 24% (39/161).** The pass rate falls with difficulty: 85% on Easy, 38% on Medium, 13% on Hard.
-- **The math isn't the problem.** Agents got **84% of graded figures right**. They fail on what makes a model usable: poor formatting, incorrect assumptions, unintended downstream impacts from edits, and stale logic / tabs kept in the new build.
-- **One formatting rule is partly an artefact of our harness, so we report every pass rate both ways.** Agents edit with openpyxl, which moves cell contents without their row heights when rows are inserted; Excel moves both. Content can land on a thin spacer row and become unreadable ("squished"). With that rule taken out, the pass rate is 27% (44/161). See Results.
+- **187 graded tasks across 14 task families** on two real-style (anonymized) PE LBO models. Orion: 35 tabs, ~72,000 formulas. Kestrel: 19 tabs, ~43,000 formulas. Both run three operating cases and carry the pre-existing defects a real deal model has.
+- **Claude Opus 5.5 (Claude Code, medium effort) passes 30% (56/187).** The pass rate falls with difficulty: 85% on Easy, 44% on Medium, 18% on Hard.
+- **The math isn't the problem.** Agents got **87% of graded figures right**. They fail on what makes a model usable: poor formatting, incorrect assumptions, unintended downstream impacts from edits, and stale logic / tabs kept in the new build.
+- **One formatting rule is partly an artefact of our harness, so we report every pass rate both ways.** Agents edit with openpyxl, which moves cell contents without their row heights when rows are inserted; Excel moves both. Content can land on a thin spacer row and become unreadable ("squished"). With that rule taken out, the pass rate is 30% (57/187). See Results.
 - This reflects the frontier of financial modeling today. In our experience, Agents are excellent at math and core financial modeling. But they do poorly at returning quality outputs that real professionals expect. Formatting and conventions do matter significantly. E.g. You cannot submit an unreadable model for Investment Committee, even if the numbers are mostly correct.
 
 |                               | Overall          | Easy        | Medium      | Hard         |
 | ----------------------------- | ---------------- | ----------- | ----------- | ------------ |
-| Pass rate                     | **24%** (39/161) | 85% (11/13) | 38% (14/37) | 13% (14/111) |
-| Without the squished-row rule | **27%** (44/161) | 85% (11/13) | 38% (14/37) | 17% (19/111) |
+| Pass rate                     | **30%** (56/187) | 85% (11/13) | 44% (23/52) | 18% (22/122) |
+| Without the squished-row rule | **30%** (57/187) | 85% (11/13) | 46% (24/52) | 18% (22/122) |
 
 <!-- IMAGE: one-line chart, pass rate vs. share of figures right per category. Optional. -->
 
 ## Tasks
 
-Fourteen task families on two model templates (eight on Orion, six on Kestrel), grouped into seven categories by what they test. Each family has 3-27 levels (Easy / Medium / Hard and variants). A level adds work (more instruments, more tabs touched, less said about where), not a different skill. The Kestrel families fit the same categories: its conversions go furthest, replacing the software company with a different business (equipment rental, a distributor, a contractor, clinics, a payments processor, consumer memberships), each with its own income statement and balance sheet lines.
+Fourteen task families on two model templates (eight on Orion, six on Kestrel), grouped into seven categories by what they test. Each family has 4-33 levels (Easy / Medium / Hard and variants). A level adds work (more instruments, more tabs touched, less said about where), not a different skill. The Kestrel families fit the same categories: its conversions go furthest, replacing the software company with a different business (equipment rental, a distributor, a contractor, clinics, a payments processor, consumer memberships), each with its own income statement and balance sheet lines.
 
 | Category                                          | What the agent has to do                                                                                                                                                                                                                                                    |
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -52,22 +52,22 @@ One run per level. Claude Opus 5.5 (1M context), medium effort, up to 200 turns.
 | Model type conversion            | 71      | 8      | 11%       | 11% (8)                                 |
 | Error audit & repair             | 11      | 8      | 73%       | 73% (8)                                 |
 | P&L / cost structure restructure | 6       | 2      | 33%       | 33% (2)                                 |
-| Capital structure change         | 22      | 6      | 27%       | 41% (9)                                 |
+| Capital structure change         | 48      | 21     | 44%       | 46% (22)                                |
 | Add-on acquisition               | 18      | 5      | 28%       | 28% (5)                                 |
-| Revenue model rewiring           | 19      | 2      | 11%       | 21% (4)                                 |
-| **All**                          | **161** | **39** | **24%**   | **27% (44)**                            |
+| Revenue model rewiring           | 19      | 4      | 21%       | 21% (4)                                 |
+| **All**                          | **187** | **56** | **30%**   | **30% (57)**                            |
 
 **By template**
 
 | Template | Runs | PASS | Pass rate | Pass rate without the squished-row rule |
 | -------- | ---- | ---- | --------- | --------------------------------------- |
-| Orion    | 79   | 21   | 27%       | 33% (26)                                |
-| Kestrel  | 82   | 18   | 22%       | 22% (18)                                |
+| Orion    | 79   | 26   | 33%       | 33% (26)                                |
+| Kestrel  | 108  | 30   | 28%       | 29% (31)                                |
 
 **About the squished-row column.** Both models put thin 5pt spacer rows between blocks. When an agent inserts or deletes rows with openpyxl, the contents shift but each row position keeps its old height, so real content can land on a 5pt row. Excel would move the height with the row, and a lab running its own spreadsheet engine may never see this. We keep the rule in the grader (a run fails above 15 squished rows) and show the result without it. The column counts a run as passing when everything else passes; it keeps the reviewer's recorded score, which also marked those rows down, so it is a floor.
 
 - **Fails most where the business model changes.** The conversions pass 8 of 71 across both templates (0 of 12 on Orion). A major factor is the Agent must rewire every downstream formula, if you remove say the revenue build. This is consistent with our observation when using Agents for complex real-world financial modeling.
-- **Where the change is well-specified, the numbers are right but the Agent can fail on modeling convention.** Capital structure and add-on acquisitions get 94–97% of figures right, but pass only 28–33%. Most of those failures are poor modeling practices and formatting, not math.
+- **Where the change is well-specified, the numbers are right but the Agent can fail on modeling convention.** Capital structure and add-on acquisitions get 88–94% of figures right, but pass only 28–44%. Most of those failures are poor modeling practices and formatting, not math.
 
 ## Grader / Rubric
 
