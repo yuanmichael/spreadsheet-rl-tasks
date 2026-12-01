@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 378" width="760" height="378" role="img" aria-label="Share of rubric points earned by bucket">
+<rect width="760" height="378" rx="10" fill="#ffffff" stroke="#e4e4e4"/>
+<text x="28" y="40" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#191919">Share of rubric points earned, by bucket</text>
+<text x="28" y="64" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#666666">Claude Opus 5.5 · 187 tasks, one run each · points earned ÷ points available</text>
+<line x1="150.0" y1="98" x2="150.0" y2="310" stroke="#e4e4e4" stroke-width="1"/>
+<text x="150.0" y="330" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">0%</text>
+<line x1="285.0" y1="98" x2="285.0" y2="310" stroke="#e4e4e4" stroke-width="1"/>
+<text x="285.0" y="330" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">25%</text>
+<line x1="420.0" y1="98" x2="420.0" y2="310" stroke="#e4e4e4" stroke-width="1"/>
+<text x="420.0" y="330" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">50%</text>
+<line x1="555.0" y1="98" x2="555.0" y2="310" stroke="#e4e4e4" stroke-width="1"/>
+<text x="555.0" y="330" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">75%</text>
+<line x1="690.0" y1="98" x2="690.0" y2="310" stroke="#e4e4e4" stroke-width="1"/>
+<text x="690.0" y="330" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">100%</text>
+<text x="134" y="122" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#191919" text-anchor="end">Outputs</text>
+<text x="134" y="139" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">30 of 100 pts</text>
+<rect x="150" y="112" width="540" height="22" fill="#eef1f4"/>
+<path d="M150,112 h471.8 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-471.8 z" fill="#257de0"><title>Outputs: 88% of points earned</title></path>
+<text x="635.8" y="128" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#191919">88%</text>
+<text x="134" y="174" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#191919" text-anchor="end">Conventions</text>
+<text x="134" y="191" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">25 of 100 pts</text>
+<rect x="150" y="164" width="540" height="22" fill="#eef1f4"/>
+<path d="M150,164 h206.0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-206.0 z" fill="#257de0"><title>Conventions: 39% of points earned</title></path>
+<text x="370.0" y="180" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#191919">39%</text>
+<text x="134" y="226" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#191919" text-anchor="end">Tie-outs</text>
+<text x="134" y="243" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">15 of 100 pts</text>
+<rect x="150" y="216" width="540" height="22" fill="#eef1f4"/>
+<path d="M150,216 h458.0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-458.0 z" fill="#257de0"><title>Tie-outs: 86% of points earned</title></path>
+<text x="622.0" y="232" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#191919">86%</text>
+<text x="134" y="278" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#191919" text-anchor="end">Judge</text>
+<text x="134" y="295" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">30 of 100 pts</text>
+<rect x="150" y="268" width="540" height="22" fill="#eef1f4"/>
+<path d="M150,268 h323.6 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-323.6 z" fill="#257de0"><title>Judge: 61% of points earned</title></path>
+<text x="487.6" y="284" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#191919">61%</text>
+<text x="28" y="360" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666">Outputs, Conventions and Tie-outs are scored by code; Judge is an LLM reviewer. A run passes only if it clears every gate.</text>
+</svg>

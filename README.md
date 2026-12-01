@@ -1,25 +1,34 @@
 # Waverly: Spreadsheet RL Tasks
 
-Waverly was founded by a former Finance professional who worked for 5 years at Goldman Sachs and TPG (top PE firm). For the past 3 years, Waverly has built AI automations for investment workflows, with a focus on Excel automations. Waverly therefore has extensive experience working with AI Agents on spreadsheet tasks, and has a deep repository of real-world spreadsheets that challenge frontier models.
+Waverly was founded by a former Finance professional who worked for 5 years at Goldman Sachs and TPG (top PE firm). For the past 3 years, Waverly has built AI automations for PE diligence, with a focus on Excel automations. Waverly therefore has extensive experience working with Agents on spreadsheet tasks, and has a deep repository of real-world spreadsheets that challenge frontier models.
 
-## TLDR
+## Summary
 
-- **187 graded tasks across 14 task families** on two real-style (anonymized) PE LBO models. Orion: 35 tabs, ~72,000 formulas. Kestrel: 19 tabs, ~43,000 formulas. Both run three operating cases and carry the pre-existing defects a real deal model has.
-- **Claude Opus 5.5 (Claude Code, medium effort) passes 30% (56/187).** The pass rate falls with difficulty: 85% on Easy, 44% on Medium, 18% on Hard.
-- **The math isn't the problem.** Agents got **87% of graded figures right**. They fail on what makes a model usable: poor formatting, incorrect assumptions, unintended downstream impacts from edits, and stale logic / tabs kept in the new build.
-- **One formatting rule is partly an artefact of our harness, so we report every pass rate both ways.** Agents edit with openpyxl, which moves cell contents without their row heights when rows are inserted; Excel moves both. Content can land on a thin spacer row and become unreadable ("squished"). With that rule taken out, the pass rate is 30% (57/187). See Results.
+- **187 graded tasks across 14 task families** on real-world (anonymized) LBO models. For example, one model has 35 tabs, ~72,000 formulas, including stale tabs and defects that reflect real-world messiness of financial models.
+- **Claude Opus 5.5 passes 30% (56/187).** By difficulty: 85% on Easy, 44% on Medium, 18% on Hard.
+- **Agents are excellent at math.** Agents get most math and financial logic correct. They fail on modeling conventions - which is more subjective, but also what real Analysts/Associates would be evaluated on: Poor formatting, unintended downstream impacts from edits, duplicative tabs, numbers not fully tying out, etc.
 - This reflects the frontier of financial modeling today. In our experience, Agents are excellent at math and core financial modeling. But they do poorly at returning quality outputs that real professionals expect. Formatting and conventions do matter significantly. E.g. You cannot submit an unreadable model for Investment Committee, even if the numbers are mostly correct.
+- Note: One failure mode may be a harness artefact, so we report every pass rate both ways. Agents often edit spreadsheets with openpyxl, which contains errors. E.g. When inserting a row in openpyxl, row heights can become squished / unreadable (whereas native Excel handles it gracefully). We know that Labs may use their own in-house spreadsheet harness, thus we report pass rates both ways.
 
 |                               | Overall          | Easy        | Medium      | Hard         |
 | ----------------------------- | ---------------- | ----------- | ----------- | ------------ |
 | Pass rate                     | **30%** (56/187) | 85% (11/13) | 44% (23/52) | 18% (22/122) |
 | Without the squished-row rule | **30%** (57/187) | 85% (11/13) | 46% (24/52) | 18% (22/122) |
 
-<!-- IMAGE: one-line chart, pass rate vs. share of figures right per category. Optional. -->
+**Score by rubric bucket.** Share of each bucket's points earned across all 187 tasks (the rubric is under Grader / Rubric).
+
+| Rubric bucket | Points earned |
+| ------------- | ------------- |
+| Outputs       | 88%           |
+| Conventions   | 39%           |
+| Tie-outs      | 86%           |
+| Judge         | 61%           |
+
+![Share of rubric points earned, by bucket](report-images/rubric-buckets.svg)
 
 ## Tasks
 
-Fourteen task families on two model templates (eight on Orion, six on Kestrel), grouped into seven categories by what they test. Each family has 4-33 levels (Easy / Medium / Hard and variants). A level adds work (more instruments, more tabs touched, less said about where), not a different skill. The Kestrel families fit the same categories: its conversions go furthest, replacing the software company with a different business (equipment rental, a distributor, a contractor, clinics, a payments processor, consumer memberships), each with its own income statement and balance sheet lines.
+Fourteen task families grouped into seven categories by what they test.
 
 | Category                                          | What the agent has to do                                                                                                                                                                                                                                                    |
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -32,7 +41,7 @@ Fourteen task families on two model templates (eight on Orion, six on Kestrel), 
 | **Add-on acquisition**                            | A mid-hold add-on through the template's own mechanics: acquired customers, overlap, incremental debt with a cash sweep, earnouts, a 4th case                                                                                                                               |
 | **Revenue model rewiring**                        | Replace how revenue works mid-hold (usage pricing, retention by customer age, a distributor, three-year contracts, named top accounts, a JV, a free tier) and carry it through every link that reads it; some levels add a financing or cost term defined on the new figure |
 
-**What a brief looks like** (07 Hard-7, abridged). It reads as a note to a junior analyst:
+**What a brief looks like** (07 Hard-7, abridged). It reads as a MD's email to a junior Analyst, calibrated by former PE professionals:
 
 > We've signed to buy a channel competitor mid-hold, and I need the add-on in our existing model before IC. Apart from what the integration plan below sets, our operating plan and the existing term loan's terms and accounting don't change. […] Closing is 1 July 2028. The target sells only through partners, to enterprise accounts: 75 customers paying $45,000 of MRR in total at closing. […] 15 of the 75 are already our direct enterprise customers […] On the last day of each fiscal quarter, beginning 30 September 2028, if the Total Leverage Ratio exceeds 1.80 to 1.00, the Borrower shall prepay the incremental term loan by 50% of the amount by which its cash exceeds $500,000 […]
 >
@@ -44,7 +53,7 @@ One run per level. Claude Opus 5.5 (1M context), medium effort, up to 200 turns.
 
 **Harness.** We used native Claude Code out of the box, with no custom tools. To edit the spreadsheets, it often uses Python tools such as openpyxl. To grade, we recalculate each finished workbook in our own spreadsheet execution engine, built on top of Univer. We don't include that engine in the grader, since most labs have their own in-house logic for evaluating spreadsheet agents.
 
-**By category.** The last column removes the squished-row rule (see the note below the table).
+**By category.** The last column removes the squished-row rule.
 
 | Category                         | Runs    | PASS   | Pass rate | Pass rate without the squished-row rule |
 | -------------------------------- | ------- | ------ | --------- | --------------------------------------- |
@@ -57,16 +66,9 @@ One run per level. Claude Opus 5.5 (1M context), medium effort, up to 200 turns.
 | Revenue model rewiring           | 19      | 4      | 21%       | 21% (4)                                 |
 | **All**                          | **187** | **56** | **30%**   | **30% (57)**                            |
 
-**By template**
-
-| Template | Runs | PASS | Pass rate | Pass rate without the squished-row rule |
-| -------- | ---- | ---- | --------- | --------------------------------------- |
-| Orion    | 79   | 26   | 33%       | 33% (26)                                |
-| Kestrel  | 108  | 30   | 28%       | 29% (31)                                |
-
 **About the squished-row column.** Both models put thin 5pt spacer rows between blocks. When an agent inserts or deletes rows with openpyxl, the contents shift but each row position keeps its old height, so real content can land on a 5pt row. Excel would move the height with the row, and a lab running its own spreadsheet engine may never see this. We keep the rule in the grader (a run fails above 15 squished rows) and show the result without it. The column counts a run as passing when everything else passes; it keeps the reviewer's recorded score, which also marked those rows down, so it is a floor.
 
-- **Fails most where the business model changes.** The conversions pass 8 of 71 across both templates (0 of 12 on Orion). A major factor is the Agent must rewire every downstream formula, if you remove say the revenue build. This is consistent with our observation when using Agents for complex real-world financial modeling.
+- **Fails most where the business model changes.** The conversions pass 8 of 71 across both templates. A major factor is the Agent must rewire every downstream formula, if you remove say the revenue build. This is consistent with our observation when using Agents for complex real-world financial modeling.
 - **Where the change is well-specified, the numbers are right but the Agent can fail on modeling convention.** Capital structure and add-on acquisitions get 88–94% of figures right, but pass only 28–44%. Most of those failures are poor modeling practices and formatting, not math.
 
 ## Grader / Rubric
@@ -80,26 +82,32 @@ The agent writes no answer file. It saves the workbook, and a grader reads it li
 | **Tie-outs**    | 15     | Deterministic. Figures that must agree across tabs: the balance sheet balances; revenue, EBITDA and ARR agree on every IC tab; every ARR bridge ends at Total ARR | Any tie-out breaks                                                                                                                                                                                  |
 | **Judge**       | 30     | LLM reviewer. A judge evaluates the output workbook for qualitative structure, integrity, summary tabs, instruction following, etc.                               | It scores below 50                                                                                                                                                                                  |
 
-Two more gates fail the run: a new error cell (`#REF!`, `#DIV/0!`) the template didn't have, and (only on certain conversion tasks) leftover rows the brief asked to remove.
+Two more gates fail the run: a new error cell (`#REF!`, `#DIV/0!`) the template didn't already have, and (only on certain tasks testing removal skills) leftover rows the prompt asked to remove.
 
-**How a figure is found.** The answer key holds numerical values only. A read-only "mapper" LLM finds each figure in the finished workbook without seeing the expected value; deterministic code then does every comparison. Every pick is logged, so a disputed grade can be checked by hand.
+**Evaluating subjective quality in a verifiable way.** 70% of our rubric is deterministic, with only 30% assigned to a subjective LLM judge. However, we know from firsthand experience that there can be many different ways at arriving at the "right" answer in financial modeling. To create an objective grader, we used the following approach:
 
-**How keys are built.** Where a task changes the plan or adds to the model, a short script makes the same changes in a copy of the model and recalculates it, so every keyed figure comes from the model itself. Where a task replaces the business, the operating figures are computed by an independent Python calculation and checked against an Agent reference build (another Agent); cash, debt and returns come from that build. Where a brief fairly allows two readings, the key accepts both.
+Answer keys: We applied a short script to calculate key numbers from each task. For more complex calculations like IRR, MOIC, cash, debt, etc., we applied an independent "reference build" agent, which arrives at the golden numbers after being supplied with additional hints. The test agent is graded against these golden numbers in the answer key.
+
+Mapper: There can be many different ways to model the correct number - E.g. Modeling a new schedule on a new tab, or placing them below the existing blocks, etc. Therefore, we score based on the correct numbers only. We apply a read-only "mapper" LLM to find the right cell addresses for each figure in the answer key. Deterministic code then does every comparison. Every pick is logged, so a disputed grade can be checked by hand.
+
+Hand-checking grades: After every agent execution, we review the grades for a second pass. We flag i) ambiguity in the prompt, ii) multiple plausible answers (e.g. different ways to model the task), or iii) an error in our answer key. After reviewing this report, we may revise the prompt or answer key, and then re-run the task accordingly. Every task receives at least 1 such additional pass.
+
+While not perfect, we have invested a lot of time into our pipeline to balance between determinism and real-world subjectivity.
 
 ## Where agents fail
 
-The breakdown below is from the first 82 runs, all on Orion (62 failures); the Kestrel runs fail in the same ways and have not been classified one by one yet. A run can fail for more than one reason, so the shares add up to more than 100%.
+The breakdown covers 140 failed runs: 62 from the first 82 Orion runs and all 78 failed Kestrel runs. A run can fail for more than one reason, so the shares add up to more than 100%.
 
 | Failure mode                                                                  | Failed runs | Share of failures |
 | ----------------------------------------------------------------------------- | ----------- | ----------------- |
-| Poor formatting (content rows squished to 5pt or hidden, mismatched fonts)    | 36          | 58%               |
-| Incorrect assumptions (a figure the brief or the case settles, entered wrong) | 11          | 18%               |
-| Unintended downstream impacts                                                 | 12          | 19%               |
-| Stale logic / tabs kept in new build                                          | 12          | 19%               |
-| Numbers don't tie (e.g. a summary tab doesn't match the build)                | 14          | 23%               |
-| Incorrect oversimplification (e.g. monthly build converted to annual)         | 3           | 5%                |
-| Audit fix incomplete                                                          | 3           | 5%                |
-| Other (a template error surfaced on an IC tab, small numeric drift)           | 4           | 6%                |
+| Poor formatting (content rows squished to 5pt or hidden, mismatched fonts)    | 81          | 58%               |
+| Incorrect assumptions (a figure the brief or the case settles, entered wrong) | 24          | 17%               |
+| Unintended downstream impacts                                                 | 24          | 17%               |
+| Stale logic / tabs kept in new build                                          | 12          | 9%                |
+| Numbers don't tie (e.g. a summary tab doesn't match the build)                | 24          | 17%               |
+| Incorrect oversimplification (e.g. monthly build converted to annual)         | 10          | 7%                |
+| Audit fix incomplete                                                          | 3           | 2%                |
+| Other (a template error surfaced on an IC tab, small numeric drift)           | 12          | 9%                |
 
 ### 1. Poor formatting
 
