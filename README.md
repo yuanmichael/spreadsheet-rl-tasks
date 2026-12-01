@@ -8,21 +8,10 @@ Waverly was founded by a former Finance professional who worked for 5 years at G
 - **Claude Opus 5.5 passes 30% (56/187).** By difficulty: 85% on Easy, 44% on Medium, 18% on Hard.
 - **Agents are excellent at math.** Agents get most math and financial logic correct. They fail on modeling conventions - which is more subjective, but also what real Analysts/Associates would be evaluated on: Poor formatting, unintended downstream impacts from edits, duplicative tabs, numbers not fully tying out, etc.
 - This reflects the frontier of financial modeling today. In our experience, Agents are excellent at math and core financial modeling. But they do poorly at returning quality outputs that real professionals expect. Formatting and conventions do matter significantly. E.g. You cannot submit an unreadable model for Investment Committee, even if the numbers are mostly correct.
-- Note: One failure mode may be a harness artefact, so we report every pass rate both ways. Agents often edit spreadsheets with openpyxl, which contains errors. E.g. When inserting a row in openpyxl, row heights can become squished / unreadable (whereas native Excel handles it gracefully). We know that Labs may use their own in-house spreadsheet harness, thus we report pass rates both ways.
 
-|                               | Overall          | Easy        | Medium      | Hard         |
-| ----------------------------- | ---------------- | ----------- | ----------- | ------------ |
-| Pass rate                     | **30%** (56/187) | 85% (11/13) | 44% (23/52) | 18% (22/122) |
-| Without the squished-row rule | **30%** (57/187) | 85% (11/13) | 46% (24/52) | 18% (22/122) |
-
-**Score by rubric bucket.** Share of each bucket's points earned across all 187 tasks (the rubric is under Grader / Rubric).
-
-| Rubric bucket | Points earned |
-| ------------- | ------------- |
-| Outputs       | 88%           |
-| Conventions   | 39%           |
-| Tie-outs      | 86%           |
-| Judge         | 61%           |
+|           | Overall          | Easy        | Medium      | Hard         |
+| --------- | ---------------- | ----------- | ----------- | ------------ |
+| Pass rate | **30%** (56/187) | 85% (11/13) | 44% (23/52) | 18% (22/122) |
 
 ![Share of rubric points earned, by bucket](report-images/rubric-buckets.svg)
 
@@ -84,7 +73,9 @@ The agent writes no answer file. It saves the workbook, and a grader reads it li
 
 Two more gates fail the run: a new error cell (`#REF!`, `#DIV/0!`) the template didn't already have, and (only on certain tasks testing removal skills) leftover rows the prompt asked to remove.
 
-**Evaluating subjective quality in a verifiable way.** 70% of our rubric is deterministic, with only 30% assigned to a subjective LLM judge. However, we know from firsthand experience that there can be many different ways at arriving at the "right" answer in financial modeling. To create an objective grader, we used the following approach:
+## Evaluating subjective quality in a verifiable way
+
+70% of our rubric is deterministic, with only 30% assigned to a subjective LLM judge. However, we know from firsthand experience that there can be many different ways at arriving at the "right" answer in financial modeling. To create an objective grader, we used the following approach:
 
 Answer keys: We applied a short script to calculate key numbers from each task. For more complex calculations like IRR, MOIC, cash, debt, etc., we applied an independent "reference build" agent, which arrives at the golden numbers after being supplied with additional hints. The test agent is graded against these golden numbers in the answer key.
 
