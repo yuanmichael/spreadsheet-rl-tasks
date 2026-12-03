@@ -1,6 +1,6 @@
-# Waverly: Spreadsheet RL Tasks
+# Waverly: Challenging Frontier Agents with Complex Spreadsheets
 
-Waverly was founded by a former Finance professional who worked for 5 years at Goldman Sachs and TPG (publicly traded PE firm). For the past 3 years, Waverly has built AI automations for investment diligence, with a focus on Excel automations. As a result, Waverly has extensive experience working with Agents on complex spreadsheets, and has a deep repository of real-world models that challenge frontier models.
+Waverly was founded by a former Finance professional who worked for 5 years at Goldman Sachs and TPG (publicly traded PE firm). For the past 3 years, Waverly has built AI automations for investment diligence, with a focus on Excel automations. As a result, we have extensive experience working with Agents on complex spreadsheets, and we have a deep repository of real-world models that challenge frontier Agents. Here, we publish our recent research where we designed 200+ RL tasks representing real-world financial modeling. 
 
 ## Summary
 
@@ -19,51 +19,6 @@ In our opinion, this reflects the frontier of financial modeling today. In our e
 Interestingly, we also found that Agent performance was strongly correlated with how many edits were required to the original template. In our experience, this is because editing template cells causes downstream consequences (like relinking formulas that reference deleted cells). This was inspired by a classic financial modeling task - Updating an in-house template for a new deal. Our firsthand experience is that Agents struggle the most with complex edits to the original template. E.g. Rewiring a Revenue build for a SaaS template to a Services business is tough - But updating a SaaS template for a SaaS business is much simpler.
 
 ![Pass rate and fully correct outputs, by distinct edits to the template](report-images/edit-quintiles.svg)
-
-## Tasks
-
-Fourteen task families grouped into seven categories by what they test.
-
-| Category                                          | What the agent has to do                                                                                                                                                                                                                                                    |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Revenue build restructure**                     | Re-cut a 4-segment revenue build into 2–3 new segments with new retention assumptions, and carry it through to the IC tabs                                                                                                                                                  |
-| **Model type conversion (e.g. SaaS to Services)** | Replace subscription revenue with price × volume × utilization; strip what no longer applies (commissions, MRR waterfalls, retention metrics)                                                                                                                               |
-|                                                   | Convert to a consumer app: a users bridge, ARPU, gross-to-net, paid acquisition; Hard adds annual-plan deferred revenue, devices, app-store fees                                                                                                                            |
-| **P&L / cost structure restructure**              | Keep half of a person-by-person headcount roster, convert the other departments to % of revenue, and rewire the P&L and IC tabs                                                                                                                                             |
-| **Error audit & repair**                          | Find and fix the template's real calculation errors (interest, logo double count, copy-error inputs) and leave the rest alone                                                                                                                                               |
-| **Capital structure change**                      | Preferred equity, management pools, seller notes with PIK, dividend recaps, warrants, revolvers, covenant amendments, a segment sale                                                                                                                                        |
-| **Add-on acquisition**                            | A mid-hold add-on through the template's own mechanics: acquired customers, overlap, incremental debt with a cash sweep, earnouts, a 4th case                                                                                                                               |
-| **Revenue model rewiring**                        | Replace how revenue works mid-hold (usage pricing, retention by customer age, a distributor, three-year contracts, named top accounts, a JV, a free tier) and carry it through every link that reads it; some levels add a financing or cost term defined on the new figure |
-
-**What a brief looks like** (07 Hard-7, abridged). It reads as a MD's email to a junior Analyst, calibrated by former PE professionals:
-
-> We've signed to buy a channel competitor mid-hold, and I need the add-on in our existing model before IC. Apart from what the integration plan below sets, our operating plan and the existing term loan's terms and accounting don't change. […] Closing is 1 July 2028. The target sells only through partners, to enterprise accounts: 75 customers paying $45,000 of MRR in total at closing. […] 15 of the 75 are already our direct enterprise customers […] On the last day of each fiscal quarter, beginning 30 September 2028, if the Total Leverage Ratio exceeds 1.80 to 1.00, the Borrower shall prepay the incremental term loan by 50% of the amount by which its cash exceeds $500,000 […]
->
-> **For IC, in each case:** ARR by segment and Total ARR at Dec-28 and Dec-30; […] the sponsor's MOIC for the 2028 and 2030 exits and its IRR for the 2030 exit.
-
-## Results
-
-One run per level. Claude Opus 5.5 (1M context), medium effort, up to 200 turns.
-
-**Harness.** We used native Claude Code out of the box, with no custom tools. To edit the spreadsheets, it often uses Python tools such as openpyxl. To grade, we recalculate each finished workbook in our own spreadsheet execution engine, built on top of Univer. We don't include that engine in the grader, since most labs have their own in-house logic for evaluating spreadsheet agents.
-
-**By category.** The last column removes the squished-row rule.
-
-| Category                         | Runs    | PASS   | Pass rate | Pass rate without the squished-row rule |
-| -------------------------------- | ------- | ------ | --------- | --------------------------------------- |
-| Revenue build restructure        | 14      | 8      | 57%       | 57% (8)                                 |
-| Model type conversion            | 71      | 8      | 11%       | 11% (8)                                 |
-| Error audit & repair             | 11      | 8      | 73%       | 73% (8)                                 |
-| P&L / cost structure restructure | 6       | 2      | 33%       | 33% (2)                                 |
-| Capital structure change         | 48      | 21     | 44%       | 46% (22)                                |
-| Add-on acquisition               | 18      | 5      | 28%       | 28% (5)                                 |
-| Revenue model rewiring           | 19      | 4      | 21%       | 21% (4)                                 |
-| **All**                          | **187** | **56** | **30%**   | **30% (57)**                            |
-
-**About the squished-row column.** Both models put thin 5pt spacer rows between blocks. When an agent inserts or deletes rows with openpyxl, the contents shift but each row position keeps its old height, so real content can land on a 5pt row. Excel would move the height with the row, and a lab running its own spreadsheet engine may never see this. We keep the rule in the grader (a run fails above 15 squished rows) and show the result without it. The column counts a run as passing when everything else passes; it keeps the reviewer's recorded score, which also marked those rows down, so it is a floor.
-
-- **Fails most where the business model changes.** The conversions pass 8 of 71 across both templates. A major factor is the Agent must rewire every downstream formula, if you remove say the revenue build. This is consistent with our observation when using Agents for complex real-world financial modeling.
-- **Where the change is well-specified, the numbers are right but the Agent can fail on modeling convention.** Capital structure and add-on acquisitions get 88–94% of figures right, but pass only 28–44%. Most of those failures are poor modeling practices and formatting, not math.
 
 ## Grader / Rubric
 
@@ -151,6 +106,46 @@ Instead of adapting the template's logic (which would be best practice), the age
 Faced with complex changes, sometimes Agents simply delete the existing logic. E.g. Delete the complex monthly build with 100+ column, and replace it with an annual schedule with just 8 years. In task family 02, this occurred frequently. This is obviously wrong, as the details of the monthly schedules were deleted completely.
 
 ![A monthly build replaced by an annual one](report-images/monthly-build-oversimplified.png)
+
+## Results and Task Details
+
+One run per level. Claude Opus 5.5 (1M context), medium effort, up to 200 turns.
+
+**Harness.** We used native Claude Code out of the box, with no custom tools. To edit the spreadsheets, it often uses Python tools such as openpyxl. To grade, we recalculate each finished workbook in our own spreadsheet execution engine, built on top of Univer. We don't include that engine in the grader, since most labs have their own in-house logic for evaluating spreadsheet agents.
+
+Tasks grouped into seven categories by what they test:
+
+| Category                                          | What the agent has to do                                                                                                                                                                                                                                                    |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Revenue build restructure**                     | Re-cut a 4-segment revenue build into 2–3 new segments with new retention assumptions, and carry it through to the IC tabs                                                                                                                                                  |
+| **Model type conversion (e.g. SaaS to Services)** | Replace subscription revenue with price × volume × utilization; strip what no longer applies (commissions, MRR waterfalls, retention metrics)                                                                                                                               |
+|                                                   | Convert to a consumer app: a users bridge, ARPU, gross-to-net, paid acquisition; Hard adds annual-plan deferred revenue, devices, app-store fees                                                                                                                            |
+| **P&L / cost structure restructure**              | Keep half of a person-by-person headcount roster, convert the other departments to % of revenue, and rewire the P&L and IC tabs                                                                                                                                             |
+| **Error audit & repair**                          | Find and fix the template's real calculation errors (interest, logo double count, copy-error inputs) and leave the rest alone                                                                                                                                               |
+| **Capital structure change**                      | Preferred equity, management pools, seller notes with PIK, dividend recaps, warrants, revolvers, covenant amendments, a segment sale                                                                                                                                        |
+| **Add-on acquisition**                            | A mid-hold add-on through the template's own mechanics: acquired customers, overlap, incremental debt with a cash sweep, earnouts, a 4th case                                                                                                                               |
+| **Revenue model rewiring**                        | Replace how revenue works mid-hold (usage pricing, retention by customer age, a distributor, three-year contracts, named top accounts, a JV, a free tier) and carry it through every link that reads it; some levels add a financing or cost term defined on the new figure |
+
+**Pass rate by category.** 
+
+| Category                         | Runs    | PASS   | Pass rate | Pass rate without the squished-row rule |
+| -------------------------------- | ------- | ------ | --------- | --------------------------------------- |
+| Revenue build restructure        | 14      | 8      | 57%       | 57% (8)                                 |
+| Model type conversion            | 71      | 8      | 11%       | 11% (8)                                 |
+| Error audit & repair             | 11      | 8      | 73%       | 73% (8)                                 |
+| P&L / cost structure restructure | 6       | 2      | 33%       | 33% (2)                                 |
+| Capital structure change         | 48      | 21     | 44%       | 46% (22)                                |
+| Add-on acquisition               | 18      | 5      | 28%       | 28% (5)                                 |
+| Revenue model rewiring           | 19      | 4      | 21%       | 21% (4)                                 |
+| **All**                          | **187** | **56** | **30%**   | **30% (57)**                            |
+
+Note: Many Agents use openpyxl or other Python tools to edit spreadsheets. These tools are often limited vs. Excel, and can lead to formatting errors. E.g. We have thin spacer rows in our templates; newly inserted rows can inherit these thin heights in openpyxl, leading to an output file that is unreadable to humans. Excel natively would have resolved this gracefully. Since Labs may run in-house spreadsheet engines, we therefore consider this a potential harness bug and report pass rates both ways (in our grader, we fail tasks with 15 or more squished rows). 
+
+**What a prompt looks like** (07 Hard-7, abridged). It reads as a MD's email to a junior Analyst, calibrated by former PE professionals:
+
+> We've signed to buy a channel competitor mid-hold, and I need the add-on in our existing model before IC. Apart from what the integration plan below sets, our operating plan and the existing term loan's terms and accounting don't change. […] Closing is 1 July 2028. The target sells only through partners, to enterprise accounts: 75 customers paying $45,000 of MRR in total at closing. […] 15 of the 75 are already our direct enterprise customers […] On the last day of each fiscal quarter, beginning 30 September 2028, if the Total Leverage Ratio exceeds 1.80 to 1.00, the Borrower shall prepay the incremental term loan by 50% of the amount by which its cash exceeds $500,000 […]
+>
+> **For IC, in each case:** ARR by segment and Total ARR at Dec-28 and Dec-30; […] the sponsor's MOIC for the 2028 and 2030 exits and its IRR for the 2030 exit.
 
 ## Limitations
 
