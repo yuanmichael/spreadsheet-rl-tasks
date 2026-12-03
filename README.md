@@ -1,19 +1,24 @@
 # Waverly: Spreadsheet RL Tasks
 
-Waverly was founded by a former Finance professional who worked for 5 years at Goldman Sachs and TPG (top PE firm). For the past 3 years, Waverly has built AI automations for PE diligence, with a focus on Excel automations. Waverly therefore has extensive experience working with Agents on spreadsheet tasks, and has a deep repository of real-world spreadsheets that challenge frontier models.
+Waverly was founded by a former Finance professional who worked for 5 years at Goldman Sachs and TPG (publicly traded PE firm). For the past 3 years, Waverly has built AI automations for investment diligence, with a focus on Excel automations. As a result, Waverly has extensive experience working with Agents on complex spreadsheets, and has a deep repository of real-world models that challenge frontier models.
 
 ## Summary
 
 - **187 graded tasks across 14 task families** on real-world (anonymized) LBO models. For example, one model has 35 tabs, ~72,000 formulas, including stale tabs and defects that reflect real-world messiness of financial models.
 - **Claude Opus 5.5 passes 30% (56/187).** By difficulty: 85% on Easy, 44% on Medium, 18% on Hard.
 - **Agents are excellent at math.** Agents get most math and financial logic correct. They fail on modeling conventions - which is more subjective, but also what real Analysts/Associates would be evaluated on: Poor formatting, unintended downstream impacts from edits, duplicative tabs, numbers not fully tying out, etc.
-- This reflects the frontier of financial modeling today. In our experience, Agents are excellent at math and core financial modeling. But they do poorly at returning quality outputs that real professionals expect. Formatting and conventions do matter significantly. E.g. You cannot submit an unreadable model for Investment Committee, even if the numbers are mostly correct.
 
 |           | Overall          | Easy        | Medium      | Hard         |
 | --------- | ---------------- | ----------- | ----------- | ------------ |
 | Pass rate | **30%** (56/187) | 85% (11/13) | 44% (23/52) | 18% (22/122) |
 
 ![Share of rubric points earned, by bucket](report-images/rubric-buckets.svg)
+
+In our opinion, this reflects the frontier of financial modeling today. In our experience, Agents are excellent at math and core financial modeling. But they do poorly at returning quality outputs that real professionals expect. Formatting and conventions do matter significantly. E.g. You cannot submit an unreadable model for Investment Committee, even if the numbers are mostly correct.
+
+Interestingly, we also found that Agent performance was strongly correlated with how many edits were required to the original template. In our experience, this is because editing template cells causes downstream consequences (like relinking formulas that reference deleted cells). This was inspired by a classic financial modeling task - Updating an in-house template for a new deal. Our firsthand experience is that Agents struggle the most with complex edits to the original template. E.g. Rewiring a Revenue build for a SaaS template to a Services business is tough - But updating a SaaS template for a SaaS business is much simpler.
+
+![Pass rate and fully correct outputs, by distinct edits to the template](report-images/edit-quintiles.svg)
 
 ## Tasks
 
@@ -78,6 +83,8 @@ Two more gates fail the run: a new error cell (`#REF!`, `#DIV/0!`) the template 
 70% of our rubric is deterministic, with only 30% assigned to a subjective LLM judge. However, we know from firsthand experience that there can be many different ways at arriving at the "right" answer in financial modeling. To create an objective grader, we used the following approach:
 
 Answer keys: We applied a short script to calculate key numbers from each task. For more complex calculations like IRR, MOIC, cash, debt, etc., we applied an independent "reference build" agent, which arrives at the golden numbers after being supplied with additional hints. The test agent is graded against these golden numbers in the answer key.
+
+Deterministic checks for modeling convention: As long as the golden numbers are met, we allow Agents to arrive at the solution via different ways. However, we have deterministic checks to enforce modeling best practices. For example, Agents cannot create 2 duplicate tabs (the original template, and a new tab created) that serve the same functions. This would be considered poor practice by an investor. Agents also cannot cheat by deleting an original monthly schedule (which is complex) and replacing it with an annual schedule (which is far simpler). Additionally, there are deterministic checks to ensure quality formatting (avoiding squished rows, inconsistent fonts, etc.)
 
 Mapper: There can be many different ways to model the correct number - E.g. Modeling a new schedule on a new tab, or placing them below the existing blocks, etc. Therefore, we score based on the correct numbers only. We apply a read-only "mapper" LLM to find the right cell addresses for each figure in the answer key. Deterministic code then does every comparison. Every pick is logged, so a disputed grade can be checked by hand.
 
