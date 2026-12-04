@@ -4,21 +4,21 @@ Waverly was founded by a former Finance professional who worked for 5 years at G
 
 ## Summary
 
-- **187 graded tasks across 14 task families** on real-world (anonymized) LBO models. For example, one model has 35 tabs, ~72,000 formulas, including stale tabs and defects that reflect real-world messiness of financial models.
-- **Claude Opus 5.5 passes 30% (56/187).** By difficulty: 85% on Easy, 44% on Medium, 18% on Hard.
-- **Agents are excellent at math.** Agents get most math and financial logic correct. They fail on modeling conventions - which is more subjective, but also what real Analysts/Associates would be evaluated on: Poor formatting, unintended downstream impacts from edits, duplicative tabs, numbers not fully tying out, etc.
+- **219 graded tasks across 24 task families** on real-world (anonymized) LBO models. For example, one model has 35 tabs, ~72,000 formulas, including stale tabs and defects that reflect real-world messiness of financial models.
+- **Claude Opus 5.5 passes 32% (71/219).** 
+- **2 common failure modes we notice**: 1) Agents get tripped up with more complex tasks. Failure rates are well correlated with the number of edits made to the original template. E.g. Agents can struggle to handle downstream consequences of editing formulas / numbers. 2) Agents often fail on modeling conventions (Poor formatting, duplicative tabs, etc.); this is more subjective, but also what real Analysts/Associates would be evaluated on. See below for more details on both failure modes.
 
 |           | Overall          | Easy        | Medium      | Hard         |
 | --------- | ---------------- | ----------- | ----------- | ------------ |
-| Pass rate | **30%** (56/187) | 85% (11/13) | 44% (23/52) | 18% (22/122) |
+| Pass rate | **32%** (71/219) | 85% (11/13) | 42% (23/55) | 25% (37/151) |
 
-![Share of rubric points earned, by bucket](report-images/rubric-buckets.svg)
-
-In our opinion, this reflects the frontier of financial modeling today. In our experience, Agents are excellent at math and core financial modeling. But they do poorly at returning quality outputs that real professionals expect. Formatting and conventions do matter significantly. E.g. You cannot submit an unreadable model for Investment Committee, even if the numbers are mostly correct.
-
-Interestingly, we also found that Agent performance was strongly correlated with how many edits were required to the original template. In our experience, this is because editing template cells causes downstream consequences (like relinking formulas that reference deleted cells). This was inspired by a classic financial modeling task - Updating an in-house template for a new deal. Our firsthand experience is that Agents struggle the most with complex edits to the original template. E.g. Rewiring a Revenue build for a SaaS template to a Services business is tough - But updating a SaaS template for a SaaS business is much simpler.
+Interestingly, we found that Agent performance was strongly correlated with how many edits were required to the original template. In our experience, this is because editing template cells causes downstream consequences (like relinking formulas that reference deleted cells). This was inspired by a classic financial modeling task - Updating an in-house template for a new deal. Our firsthand experience is that Agents struggle the most with complex edits to the original template. E.g. Rewiring a Revenue build for a SaaS template to a Services business is tough - But updating a SaaS template for a SaaS business is much simpler.
 
 ![Pass rate and fully correct outputs, by distinct edits to the template](report-images/edit-quintiles.svg)
+
+Additionally, our observation is that Agents are excellent at math and core financial modeling. But they do poorly at returning quality outputs that real professionals expect. Formatting and conventions do matter significantly. E.g. You cannot submit an unreadable model for Investment Committee, even if the numbers are mostly correct.
+
+![Share of rubric points earned, by bucket](report-images/rubric-buckets.svg)
 
 ## Grader / Rubric
 
@@ -49,18 +49,20 @@ While not perfect, we have invested a lot of time into our pipeline to balance b
 
 ## Where agents fail
 
-The breakdown covers 140 failed runs: 62 from the first 82 Orion runs and all 78 failed Kestrel runs. A run can fail for more than one reason, so the shares add up to more than 100%.
+The breakdown covers 157 failed tasks: Note that a task can fail for more than one reason, so the shares add up to more than 100%.
 
 | Failure mode                                                                  | Failed runs | Share of failures |
 | ----------------------------------------------------------------------------- | ----------- | ----------------- |
-| Poor formatting (content rows squished to 5pt or hidden, mismatched fonts)    | 81          | 58%               |
-| Incorrect assumptions (a figure the brief or the case settles, entered wrong) | 24          | 17%               |
-| Unintended downstream impacts                                                 | 24          | 17%               |
-| Stale logic / tabs kept in new build                                          | 12          | 9%                |
-| Numbers don't tie (e.g. a summary tab doesn't match the build)                | 24          | 17%               |
-| Incorrect oversimplification (e.g. monthly build converted to annual)         | 10          | 7%                |
+| Poor formatting (rows squished to be unreadable, mismatched fonts)    	| 92          | 59%               |
+| Incorrect assumptions (a figure the prompt or the case settles, entered wrong)| 33          | 21%               |
+| Unintended downstream impacts                                                 | 27          | 17%               |
+| Stale logic / tabs kept in new build                                          | 12          | 8%                |
+| Numbers don't tie (e.g. a summary tab doesn't match the build)                | 24          | 15%               |
+| Incorrect oversimplification (e.g. monthly build converted to annual)         | 10          | 6%                |
 | Audit fix incomplete                                                          | 3           | 2%                |
-| Other (a template error surfaced on an IC tab, small numeric drift)           | 12          | 9%                |
+| Other (a template error surfaced on an IC tab, small numeric drift)           | 15          | 10%               |
+
+Note: In the majority of runs with poor formatting, there are also other errors (such as wrong numerical outputs). Therefore, if you removed the failures due to squished rows, the pass rates do not move meaningfully. In other words, most runs do not fail because of formatting alone.
 
 ### 1. Poor formatting
 
@@ -70,7 +72,7 @@ We've noticed that formatting is a real shortcoming consistently across these ta
 
 ![Stray formatting on a new covenant schedule](report-images/covenant-schedule.png)
 
-Another example: Real models can use thin 5pt spacer rows between blocks. Agents insert new rows next to them. In our tasks, we often see edited rows be 5pt height, which is unreadable to an actual investment professional. An agent that checks its own work should catch these errors. Part of this is specific to our harness: openpyxl moves cell contents without their row heights, where Excel moves both, which is why Results also shows pass rates with this rule removed.
+Another example: Real models can use thin 5pt spacer rows between blocks. Agents insert new rows next to them. In our tasks, we often see edited rows be 5pt height, which is unreadable to an actual investment professional. An agent that checks its own work should catch these errors. Part of this is specific to harnesses (e.g. openpyxl quirk). Native Excel may resolve some of these issues, which is why Results also shows pass rates with this rule removed.
 
 ![Rows squished to 5pt on a new tab](report-images/squished-rows.png)
 
@@ -78,15 +80,16 @@ Note: In an experiment, we added the following prompt: "Build new items into the
 
 ### 2. Incorrect assumptions
 
-The prompt states every fact that moves a number, and the template runs three cases side by side. Agents still enter some of those figures wrong: they carry Base-case values into the other cases, or do the opposite of what a stated business fact says.
+The prompt states every fact that moves a number, and the template runs three cases side by side (Base, Upside, Downside). Agents still enter some of those figures wrong: they carry Base-case values into the other cases, or do the opposite of what a stated business fact says.
 
-- **02 Medium-3:** Jul–Dec 2025 costs frozen to Base, which moved Downside and Upside returns.
-- **04 Hard:** 2025 opex assumptions swapped to Base in every case.
-- **02 Medium and Medium-2:** built a sales commission line although the brief says "the business pays no sales commissions". 05 Medium-2 did the opposite: zeroed the commissions the brief said stay.
+Examples:
+- Jul–Dec 2025 costs frozen to Base, which moved Downside and Upside returns.
+- 2025 opex assumptions swapped to Base in every case.
+- Built a sales commission line although the brief says "the business pays no sales commissions". In another task, the Agent did the opposite: zeroed the commissions the prompt said should stay.
 
 ### 3. Unintended downstream impacts
 
-There are real defects in our model template, which is representative of real-world models. Sometimes, Agents spot the template's defects and can't leave them alone. The brief says "our operating plan doesn't change"; the agent fixes a quirk next to the change it was asked for, and the fix cascades through cash, covenants and returns. We view this as a real failure, as often real-world models have quirks built into them in order to solve some task, which gets maintained over time.
+We've inserted some real defects in our model template, which is representative of real-world models. Sometimes, Agents spot the template's defects and can't leave them alone. The brief says "our operating plan doesn't change"; the agent fixes a quirk next to the change it was asked for, and the fix cascades through cash, covenants and returns. We view this as a real failure, as often real-world models have quirks built into them in order to solve some task, which gets maintained over time.
 
 - **07 Hard-7 and Hard-11, 08 Cohort-retention and Product-led:** 2 of the template's revenue retention segments are cross-wired. Agents rewired them to their "own" rows, which rewrote the existing plan. In Hard-7, Dec-28 leverage fell from 1.83x to 1.77x, below the 1.80x sweep trigger, so the cash sweep, loan balance, cash and returns all moved (14 of 54 figures wrong).
 - **06 Hard-4:** re-booked the term loan's PIK through P&L interest against the brief; 25 of 33 figures wrong and two Events of Default in Base.
@@ -130,14 +133,14 @@ Tasks grouped into seven categories by what they test:
 
 | Category                         | Runs    | PASS   | Pass rate | Pass rate without the squished-row rule |
 | -------------------------------- | ------- | ------ | --------- | --------------------------------------- |
-| Revenue build restructure        | 14      | 8      | 57%       | 57% (8)                                 |
-| Model type conversion            | 71      | 8      | 11%       | 11% (8)                                 |
+| Revenue build restructure        | 17      | 8      | 47%       | 59% (10)                                |
+| Model type conversion            | 79      | 11     | 14%       | 14% (11)                                |
 | Error audit & repair             | 11      | 8      | 73%       | 73% (8)                                 |
 | P&L / cost structure restructure | 6       | 2      | 33%       | 33% (2)                                 |
-| Capital structure change         | 48      | 21     | 44%       | 46% (22)                                |
+| Capital structure change         | 55      | 25     | 45%       | 47% (26)                                |
 | Add-on acquisition               | 18      | 5      | 28%       | 28% (5)                                 |
-| Revenue model rewiring           | 19      | 4      | 21%       | 21% (4)                                 |
-| **All**                          | **187** | **56** | **30%**   | **30% (57)**                            |
+| Revenue model rewiring           | 33      | 12     | 36%       | 36% (12)                                |
+| **All**                          | **219** | **71** | **32%**   | **34% (74)**                            |
 
 Note: Many Agents use openpyxl or other Python tools to edit spreadsheets. These tools are often limited vs. Excel, and can lead to formatting errors. E.g. We have thin spacer rows in our templates; newly inserted rows can inherit these thin heights in openpyxl, leading to an output file that is unreadable to humans. Excel natively would have resolved this gracefully. Since Labs may run in-house spreadsheet engines, we therefore consider this a potential harness bug and report pass rates both ways (in our grader, we fail tasks with 15 or more squished rows). 
 
