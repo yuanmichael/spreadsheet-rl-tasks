@@ -12,7 +12,7 @@ Waverly was founded by a former Finance professional who worked for 5 years at G
 | --------- | ---------------- | ----------- | ----------- | ------------ |
 | Pass rate | **32%** (71/219) | 85% (11/13) | 42% (23/55) | 25% (37/151) |
 
-Interestingly, we found that Agent performance was strongly correlated with how many edits were required to the original template. In our experience, this is because editing template cells causes downstream consequences (like relinking formulas that reference deleted cells). This was inspired by a classic financial modeling task - Updating an in-house template for a new deal. Our firsthand experience is that Agents struggle the most with complex edits to the original template. E.g. Rewiring a Revenue build for a SaaS template to a Services business is tough - But updating a SaaS template for a SaaS business is much simpler.
+In our experience, this is because editing template cells causes downstream consequences (like relinking formulas that reference deleted cells). This was inspired by a classic financial modeling task - Updating an in-house template for a new deal. Our firsthand experience is that Agents struggle the most with complex edits to the original template. E.g. Rewiring a Revenue build for a SaaS template to a Services business is tough - But updating a SaaS template for a SaaS business is much simpler.
 
 ![Pass rate and fully correct outputs, by distinct edits to the template](report-images/edit-quintiles.svg)
 
@@ -30,8 +30,13 @@ The agent writes no answer file. It saves the workbook, and a grader reads it li
 | **Conventions** | 25     | Deterministic. The model still calculates monthly and was edited in place; squished rows (-2 each); fonts match each tab's convention                             | The monthly build structure is gone, the workbook was rebuilt from a script, the judge finds a parallel build (2 tabs doing the same thing), or more than 15 content rows are squished (unreadable) |
 | **Tie-outs**    | 15     | Deterministic. Figures that must agree across tabs: the balance sheet balances; revenue, EBITDA and ARR agree on every IC tab; every ARR bridge ends at Total ARR | Any tie-out breaks                                                                                                                                                                                  |
 | **Judge**       | 30     | LLM reviewer. A judge evaluates the output workbook for qualitative structure, integrity, summary tabs, instruction following, etc.                               | It scores below 50                                                                                                                                                                                  |
+Pass is a set of gates, not a score threshold: A task can fail because one figure is wrong or a duplicate build was left running. 
 
-Two more gates fail the run: a new error cell (`#REF!`, `#DIV/0!`) the template didn't already have, and (only on certain tasks testing removal skills) leftover rows the prompt asked to remove.
+## Running it yourself
+
+This repo ships the grader in `grader/`. It installs with Node (`npm install`), with no Excel and no Docker, and grades any finished workbook against a task's answer key. Setup and commands are in `grader/README.md`.
+
+It also ships the spreadsheet engine the grader runs on, and a recalc hook built on it. Why we included it: Most open source packages like openpyxl lack native Excel's capabilities, and Excel doesn't run headlessly; we have thus built our own spreadsheet engine (leverages Univer) that runs headlessly + has feature parity with Excel.
 
 ## Evaluating subjective quality in a verifiable way
 
@@ -56,13 +61,19 @@ The breakdown covers 157 failed tasks: Note that a task can fail for more than o
 | Poor formatting (rows squished to be unreadable, mismatched fonts)    	| 92          | 59%               |
 | Incorrect assumptions (a figure the prompt or the case settles, entered wrong)| 33          | 21%               |
 | Unintended downstream impacts                                                 | 27          | 17%               |
-| Stale logic / tabs kept in new build                                          | 12          | 8%                |
 | Numbers don't tie (e.g. a summary tab doesn't match the build)                | 24          | 15%               |
+| Stale logic / tabs kept in new build                                          | 12          | 8%                |
 | Incorrect oversimplification (e.g. monthly build converted to annual)         | 10          | 6%                |
 | Audit fix incomplete                                                          | 3           | 2%                |
-| Other (a template error surfaced on an IC tab, small numeric drift)           | 15          | 10%               |
+| Other 							                | 15          | 10%               |
 
-Note: In the majority of runs with poor formatting, there are also other errors (such as wrong numerical outputs). Therefore, if you removed the failures due to squished rows, the pass rates do not move meaningfully. In other words, most runs do not fail because of formatting alone.
+Note: In the majority of runs with poor formatting, there are also other errors (such as wrong numerical outputs). Therefore, if you removed the failures due to squished rows, the pass rates do not move meaningfully. In other words, most runs do not fail because of formatting alone. 
+
+Roughly 4 in 5 failed runs have a wrong numerical output. Therefore, we feel confident that these tasks sufficiently test Agents on substantive modeling capabilities, rather than just formatting alone. 
+
+A reviewer fails a model for one wrong number on an IC page, so we do too. Most failed runs are close: the median failed run has about ~80% of its figures right. The gap is the last ~20%, which comes from carrying a change through every tab and leaving alone what the brief did not ask to change.
+
+## Examples of poor modeling conventions
 
 ### 1. Poor formatting
 
