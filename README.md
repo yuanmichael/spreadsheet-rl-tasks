@@ -1,16 +1,19 @@
 # Waverly: Challenging Frontier Agents with Complex Spreadsheets
 
-Waverly was founded by a former Finance professional who worked for 5 years at Goldman Sachs and TPG (publicly traded PE firm). For the past 3 years, Waverly has built AI automations for investment diligence, with a focus on Excel automations. As a result, we have extensive experience working with Agents on complex spreadsheets, and we have a deep repository of real-world models that challenge frontier Agents. Here, we publish our recent research where we designed 200+ RL tasks representing real-world financial modeling. 
+Waverly was founded by a former Finance professional who worked for 5 years at Goldman Sachs and TPG (publicly traded PE firm). For the past 3 years, Waverly has built AI automations for investment diligence, with a focus on Excel automations. As a result, we have extensive experience working with Agents on complex spreadsheets, and we have a deep repository of real-world models that challenge frontier Agents. Here, we publish our recent research where we designed 200+ RL tasks representing real-world financial modeling.
 
 ## Summary
 
-- **219 graded tasks across 24 task families** on real-world (anonymized) LBO models. For example, one model has 35 tabs, ~72,000 formulas, including stale tabs and defects that reflect real-world messiness of financial models.
-- **Claude Opus 5.5 passes 32% (71/219).** 
+- **219 tasks across 24 task families** on real-world (anonymized) LBO models. For example, one model has 35 tabs, ~72,000 formulas, including stale tabs and defects that reflect real-world messiness of financial models.
+- **Three runs per task.**
+- **Claude Opus 5.5 passes 34% of runs (169/492).**
 - **2 common failure modes we notice**: 1) Agents get tripped up with more complex tasks. Failure rates are well correlated with the number of edits made to the original template. E.g. Agents can struggle to handle downstream consequences of editing formulas / numbers. 2) Agents often fail on modeling conventions (Poor formatting, duplicative tabs, etc.); this is more subjective, but also what real Analysts/Associates would be evaluated on. See below for more details on both failure modes.
 
-|           | Overall          | Easy        | Medium      | Hard         |
-| --------- | ---------------- | ----------- | ----------- | ------------ |
-| Pass rate | **32%** (71/219) | 85% (11/13) | 42% (23/55) | 25% (37/151) |
+|           | Overall           | Easy        | Medium       | Hard         |
+| --------- | ----------------- | ----------- | ------------ | ------------ |
+| Pass rate | **34%** (169/492) | 75% (27/36) | 49% (58/118) | 25% (84/338) |
+
+Rates are per run.
 
 In our experience, this is because editing template cells causes downstream consequences (like relinking formulas that reference deleted cells). This was inspired by a classic financial modeling task - Updating an in-house template for a new deal. Our firsthand experience is that Agents struggle the most with complex edits to the original template. E.g. Rewiring a Revenue build for a SaaS template to a Services business is tough - But updating a SaaS template for a SaaS business is much simpler.
 
@@ -24,13 +27,13 @@ Additionally, our observation is that Agents are excellent at math and core fina
 
 The agent writes no answer file. It saves the workbook, and a grader reads it like a reviewer would.
 
-| Part            | Points | What it checks                                                                                                                                                    | Fails the run when                                                                                                                                                                                  |
-| --------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Outputs**     | 30     | Deterministic. Every figure the brief asks for, wherever an IC reader would see it, in all three cases                                                            | Any figure is wrong in any case                                                                                                                                                                     |
-| **Conventions** | 25     | Deterministic. The model still calculates monthly and was edited in place; squished rows (-2 each); fonts match each tab's convention                             | The monthly build structure is gone, the workbook was rebuilt from a script, the judge finds a parallel build (2 tabs doing the same thing), or more than 15 content rows are squished (unreadable) |
-| **Tie-outs**    | 15     | Deterministic. Figures that must agree across tabs: the balance sheet balances; revenue, EBITDA and ARR agree on every IC tab; every ARR bridge ends at Total ARR | Any tie-out breaks                                                                                                                                                                                  |
-| **Judge**       | 30     | LLM reviewer. A judge evaluates the output workbook for qualitative structure, integrity, summary tabs, instruction following, etc.                               | It scores below 50                                                                                                                                                                                  |
-Pass is a set of gates, not a score threshold: A task can fail because one figure is wrong or a duplicate build was left running. 
+| Part                                                                                                                              | Points | What it checks                                                                                                                                                    | Fails the run when                                                                                                                                                                                  |
+| --------------------------------------------------------------------------------------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Outputs**                                                                                                                       | 30     | Deterministic. Every figure the brief asks for, wherever an IC reader would see it, in all three cases                                                            | Any figure is wrong in any case                                                                                                                                                                     |
+| **Conventions**                                                                                                                   | 25     | Deterministic. The model still calculates monthly and was edited in place; squished rows (-2 each); fonts match each tab's convention                             | The monthly build structure is gone, the workbook was rebuilt from a script, the judge finds a parallel build (2 tabs doing the same thing), or more than 15 content rows are squished (unreadable) |
+| **Tie-outs**                                                                                                                      | 15     | Deterministic. Figures that must agree across tabs: the balance sheet balances; revenue, EBITDA and ARR agree on every IC tab; every ARR bridge ends at Total ARR | Any tie-out breaks                                                                                                                                                                                  |
+| **Judge**                                                                                                                         | 30     | LLM reviewer. A judge evaluates the output workbook for qualitative structure, integrity, summary tabs, instruction following, etc.                               | It scores below 50                                                                                                                                                                                  |
+| Pass is a set of gates, not a score threshold: A task can fail because one figure is wrong or a duplicate build was left running. |
 
 ## Running it yourself
 
@@ -54,24 +57,24 @@ While not perfect, we have invested a lot of time into our pipeline to balance b
 
 ## Where agents fail
 
-The breakdown covers 157 failed tasks: Note that a task can fail for more than one reason, so the shares add up to more than 100%.
+The breakdown covers 157 failed runs from the earlier one-run-per-task analysis (to be refreshed): Note that a task can fail for more than one reason, so the shares add up to more than 100%.
 
-| Failure mode                                                                  | Failed runs | Share of failures |
-| ----------------------------------------------------------------------------- | ----------- | ----------------- |
-| Poor formatting (rows squished to be unreadable, mismatched fonts)    	| 92          | 59%               |
-| Incorrect assumptions (a figure the prompt or the case settles, entered wrong)| 33          | 21%               |
-| Unintended downstream impacts                                                 | 27          | 17%               |
-| Numbers don't tie (e.g. a summary tab doesn't match the build)                | 24          | 15%               |
-| Stale logic / tabs kept in new build                                          | 12          | 8%                |
-| Incorrect oversimplification (e.g. monthly build converted to annual)         | 10          | 6%                |
-| Audit fix incomplete                                                          | 3           | 2%                |
-| Other 							                | 15          | 10%               |
+| Failure mode                                                                   | Failed runs | Share of failures |
+| ------------------------------------------------------------------------------ | ----------- | ----------------- |
+| Poor formatting (rows squished to be unreadable, mismatched fonts)             | 92          | 59%               |
+| Incorrect assumptions (a figure the prompt or the case settles, entered wrong) | 33          | 21%               |
+| Unintended downstream impacts                                                  | 27          | 17%               |
+| Numbers don't tie (e.g. a summary tab doesn't match the build)                 | 24          | 15%               |
+| Stale logic / tabs kept in new build                                           | 12          | 8%                |
+| Incorrect oversimplification (e.g. monthly build converted to annual)          | 10          | 6%                |
+| Audit fix incomplete                                                           | 3           | 2%                |
+| Other                                                                          | 15          | 10%               |
 
-Note: In the majority of runs with poor formatting, there are also other errors (such as wrong numerical outputs). Therefore, if you removed the failures due to squished rows, the pass rates do not move meaningfully. In other words, most runs do not fail because of formatting alone. 
+Note: In the majority of runs with poor formatting, there are also other errors (such as wrong numerical outputs). Removing the squished-row rule lifts the pass rate from 34% to 41% (32 more of 492 runs). In other words, most runs do not fail because of formatting alone.
 
-Roughly 4 in 5 failed runs have a wrong numerical output. Therefore, we feel confident that these tasks sufficiently test Agents on substantive modeling capabilities, rather than just formatting alone. 
+Roughly 4 in 5 failed runs (265 of 323) have a wrong numerical output. Therefore, we feel confident that these tasks sufficiently test Agents on substantive modeling capabilities, rather than just formatting alone.
 
-A reviewer fails a model for one wrong number on an IC page, so we do too. Most failed runs are close: the median failed run has about ~80% of its figures right. The gap is the last ~20%, which comes from carrying a change through every tab and leaving alone what the brief did not ask to change.
+A reviewer fails a model for one wrong number on an IC page, so we do too. Most failed runs are close: the median failed run has about 89% of its figures right. The gap is the last ~10%, which comes from carrying a change through every tab and leaving alone what the brief did not ask to change.
 
 ## Examples of poor modeling conventions
 
@@ -94,6 +97,7 @@ Note: In an experiment, we added the following prompt: "Build new items into the
 The prompt states every fact that moves a number, and the template runs three cases side by side (Base, Upside, Downside). Agents still enter some of those figures wrong: they carry Base-case values into the other cases, or do the opposite of what a stated business fact says.
 
 Examples:
+
 - Jul–Dec 2025 costs frozen to Base, which moved Downside and Upside returns.
 - 2025 opex assumptions swapped to Base in every case.
 - Built a sales commission line although the brief says "the business pays no sales commissions". In another task, the Agent did the opposite: zeroed the commissions the prompt said should stay.
@@ -123,7 +127,7 @@ Faced with complex changes, sometimes Agents simply delete the existing logic. E
 
 ## Results and Task Details
 
-One run per level. Claude Opus 5.5 (1M context), medium effort, up to 200 turns.
+Three runs per task. Claude Opus 5.5 (1M context), medium effort, up to 200 turns.
 
 **Harness.** We used native Claude Code out of the box, with no custom tools. To edit the spreadsheets, it often uses Python tools such as openpyxl. To grade, we recalculate each finished workbook in our own spreadsheet execution engine, built on top of Univer. We don't include that engine in the grader, since most labs have their own in-house logic for evaluating spreadsheet agents.
 
@@ -140,20 +144,20 @@ Tasks grouped into seven categories by what they test:
 | **Add-on acquisition**                            | A mid-hold add-on through the template's own mechanics: acquired customers, overlap, incremental debt with a cash sweep, earnouts, a 4th case                                                                                                                               |
 | **Revenue model rewiring**                        | Replace how revenue works mid-hold (usage pricing, retention by customer age, a distributor, three-year contracts, named top accounts, a JV, a free tier) and carry it through every link that reads it; some levels add a financing or cost term defined on the new figure |
 
-**Pass rate by category.** 
+**Pass rate by category.**
 
-| Category                         | Runs    | PASS   | Pass rate | Pass rate without the squished-row rule |
-| -------------------------------- | ------- | ------ | --------- | --------------------------------------- |
-| Revenue build restructure        | 17      | 8      | 47%       | 59% (10)                                |
-| Model type conversion            | 79      | 11     | 14%       | 14% (11)                                |
-| Error audit & repair             | 11      | 8      | 73%       | 73% (8)                                 |
-| P&L / cost structure restructure | 6       | 2      | 33%       | 33% (2)                                 |
-| Capital structure change         | 55      | 25     | 45%       | 47% (26)                                |
-| Add-on acquisition               | 18      | 5      | 28%       | 28% (5)                                 |
-| Revenue model rewiring           | 33      | 12     | 36%       | 36% (12)                                |
-| **All**                          | **219** | **71** | **32%**   | **34% (74)**                            |
+| Category                         | Runs    | PASS    | Pass rate | Pass rate without the squished-row rule |
+| -------------------------------- | ------- | ------- | --------- | --------------------------------------- |
+| Revenue build restructure        | 39      | 25      | 64%       | 69% (27)                                |
+| Model type conversion            | 214     | 41      | 19%       | 28% (60)                                |
+| Error audit & repair             | 33      | 21      | 64%       | 64% (21)                                |
+| P&L / cost structure restructure | 18      | 5       | 28%       | 33% (6)                                 |
+| Capital structure change         | 94      | 33      | 35%       | 39% (37)                                |
+| Add-on acquisition               | 30      | 16      | 53%       | 70% (21)                                |
+| Revenue model rewiring           | 64      | 28      | 44%       | 45% (29)                                |
+| **All**                          | **492** | **169** | **34%**   | **41% (201)**                           |
 
-Note: Many Agents use openpyxl or other Python tools to edit spreadsheets. These tools are often limited vs. Excel, and can lead to formatting errors. E.g. We have thin spacer rows in our templates; newly inserted rows can inherit these thin heights in openpyxl, leading to an output file that is unreadable to humans. Excel natively would have resolved this gracefully. Since Labs may run in-house spreadsheet engines, we therefore consider this a potential harness bug and report pass rates both ways (in our grader, we fail tasks with 15 or more squished rows). 
+Note: Many Agents use openpyxl or other Python tools to edit spreadsheets. These tools are often limited vs. Excel, and can lead to formatting errors. E.g. We have thin spacer rows in our templates; newly inserted rows can inherit these thin heights in openpyxl, leading to an output file that is unreadable to humans. Excel natively would have resolved this gracefully. Since Labs may run in-house spreadsheet engines, we therefore consider this a potential harness bug and report pass rates both ways (in our grader, we fail tasks with 15 or more squished rows).
 
 **What a prompt looks like** (07 Hard-7, abridged). It reads as a MD's email to a junior Analyst, calibrated by former PE professionals:
 
@@ -165,7 +169,7 @@ Note: Many Agents use openpyxl or other Python tools to edit spreadsheets. These
 
 This is a first look, not a leaderboard.
 
-- **One run per level, one model, one effort setting, one harness.** We haven't measured run-to-run variance or compared models due to our limited compute
+- **One model, one effort setting, one harness.** We haven't compared models or effort settings due to our limited compute
 - **The grader includes minor LLM steps** A LLM judge is 30% of our rubric, though we think this is an essential component of the rubric; while you can have many ways to model the same math, _quality_ does matter, which is subjective. We also have a "mapper" step in our grading logic, which helps reconcile the template's golden cells with the Agent's output (e.g. Agent may have shifted rows around)
 
 ## What's in each task
