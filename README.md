@@ -6,12 +6,12 @@ Waverly was founded by a former Finance professional who worked for 5 years at G
 
 - **219 tasks across 24 task families** on real-world (anonymized) LBO models. For example, one model has 35 tabs, ~72,000 formulas, including stale tabs and defects that reflect real-world messiness of financial models.
 - **Three runs per task.**
-- **Claude Opus 5.5 passes 34% of runs (169/492).**
+- **Claude Opus 5.5 passes 36% of runs (221/611).**
 - **2 common failure modes we notice**: 1) Agents get tripped up with more complex tasks. Failure rates are well correlated with the number of edits made to the original template. E.g. Agents can struggle to handle downstream consequences of editing formulas / numbers. 2) Agents often fail on modeling conventions (Poor formatting, duplicative tabs, etc.); this is more subjective, but also what real Analysts/Associates would be evaluated on. See below for more details on both failure modes.
 
-|           | Overall           | Easy        | Medium       | Hard         |
-| --------- | ----------------- | ----------- | ------------ | ------------ |
-| Pass rate | **34%** (169/492) | 75% (27/36) | 49% (58/118) | 25% (84/338) |
+|           | Overall           | Easy        | Medium       | Hard          |
+| --------- | ----------------- | ----------- | ------------ | ------------- |
+| Pass rate | **36%** (221/611) | 77% (30/39) | 50% (80/160) | 27% (111/412) |
 
 Rates are per run.
 
@@ -70,11 +70,11 @@ The breakdown covers 157 failed runs from the earlier one-run-per-task analysis 
 | Audit fix incomplete                                                           | 3           | 2%                |
 | Other                                                                          | 15          | 10%               |
 
-Note: In the majority of runs with poor formatting, there are also other errors (such as wrong numerical outputs). Removing the squished-row rule lifts the pass rate from 34% to 41% (32 more of 492 runs). In other words, most runs do not fail because of formatting alone.
+Note: In the majority of runs with poor formatting, there are also other errors (such as wrong numerical outputs). Removing the squished-row rule lifts the pass rate from 36% to 43% (44 more of 611 runs). In other words, most runs do not fail because of formatting alone.
 
-Roughly 4 in 5 failed runs (265 of 323) have a wrong numerical output. Therefore, we feel confident that these tasks sufficiently test Agents on substantive modeling capabilities, rather than just formatting alone.
+Roughly 4 in 5 failed runs (310 of 390) have a wrong numerical output. Therefore, we feel confident that these tasks sufficiently test Agents on substantive modeling capabilities, rather than just formatting alone.
 
-A reviewer fails a model for one wrong number on an IC page, so we do too. Most failed runs are close: the median failed run has about 89% of its figures right. The gap is the last ~10%, which comes from carrying a change through every tab and leaving alone what the brief did not ask to change.
+A reviewer fails a model for one wrong number on an IC page, so we do too. Most failed runs are close: the median failed run has about 90% of its figures right. The gap is the last ~10%, which comes from carrying a change through every tab and leaving alone what the brief did not ask to change.
 
 ## Examples of poor modeling conventions
 
@@ -148,14 +148,14 @@ Tasks grouped into seven categories by what they test:
 
 | Category                         | Runs    | PASS    | Pass rate | Pass rate without the squished-row rule |
 | -------------------------------- | ------- | ------- | --------- | --------------------------------------- |
-| Revenue build restructure        | 39      | 25      | 64%       | 69% (27)                                |
-| Model type conversion            | 214     | 41      | 19%       | 28% (60)                                |
+| Revenue build restructure        | 46      | 30      | 65%       | 72% (33)                                |
+| Model type conversion            | 223     | 41      | 18%       | 27% (60)                                |
 | Error audit & repair             | 33      | 21      | 64%       | 64% (21)                                |
 | P&L / cost structure restructure | 18      | 5       | 28%       | 33% (6)                                 |
-| Capital structure change         | 94      | 33      | 35%       | 39% (37)                                |
-| Add-on acquisition               | 30      | 16      | 53%       | 70% (21)                                |
-| Revenue model rewiring           | 64      | 28      | 44%       | 45% (29)                                |
-| **All**                          | **492** | **169** | **34%**   | **41% (201)**                           |
+| Capital structure change         | 155     | 65      | 42%       | 49% (76)                                |
+| Add-on acquisition               | 54      | 23      | 43%       | 57% (31)                                |
+| Revenue model rewiring           | 82      | 36      | 44%       | 46% (38)                                |
+| **All**                          | **611** | **221** | **36%**   | **43% (265)**                           |
 
 Note: Many Agents use openpyxl or other Python tools to edit spreadsheets. These tools are often limited vs. Excel, and can lead to formatting errors. E.g. We have thin spacer rows in our templates; newly inserted rows can inherit these thin heights in openpyxl, leading to an output file that is unreadable to humans. Excel natively would have resolved this gracefully. Since Labs may run in-house spreadsheet engines, we therefore consider this a potential harness bug and report pass rates both ways (in our grader, we fail tasks with 15 or more squished rows).
 
