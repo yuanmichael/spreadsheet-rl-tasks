@@ -5,64 +5,64 @@
 <text x="28" y="112" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#191919">Number of Distinct Template Edits (Median)</text>
 <line x1="92" y1="256.0" x2="720" y2="256.0" stroke="#e4e4e4" stroke-width="1"/>
 <text x="82" y="260.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">0</text>
-<line x1="92" y1="202.8" x2="720" y2="202.8" stroke="#e4e4e4" stroke-width="1"/>
-<text x="82" y="206.8" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">400</text>
-<line x1="92" y1="136.4" x2="720" y2="136.4" stroke="#e4e4e4" stroke-width="1"/>
-<text x="82" y="140.4" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">900</text>
-<path d="M118.8,256 v-4.6 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v4.6 z" fill="#257de0"><title>Number of Distinct Template Edits (Median), fifth 1: 65</title></path>
-<text x="154.8" y="239.4" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">65</text>
-<path d="M244.4,256 v-13.5 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v13.5 z" fill="#257de0"><title>Number of Distinct Template Edits (Median), fifth 2: 132</title></path>
-<text x="280.4" y="230.5" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">132</text>
-<path d="M370.0,256 v-39.6 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v39.6 z" fill="#257de0"><title>Number of Distinct Template Edits (Median), fifth 3: 328</title></path>
-<text x="406.0" y="204.4" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">328</text>
-<path d="M495.6,256 v-77.1 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v77.1 z" fill="#257de0"><title>Number of Distinct Template Edits (Median), fifth 4: 610</title></path>
-<text x="531.6" y="166.9" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">610</text>
-<path d="M621.2,256 v-98.6 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v98.6 z" fill="#257de0"><title>Number of Distinct Template Edits (Median), fifth 5: 772</title></path>
-<text x="657.2" y="145.4" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">772</text>
+<line x1="92" y1="191.2" x2="720" y2="191.2" stroke="#e4e4e4" stroke-width="1"/>
+<text x="82" y="195.2" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">500</text>
+<line x1="92" y1="139.4" x2="720" y2="139.4" stroke="#e4e4e4" stroke-width="1"/>
+<text x="82" y="143.4" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">900</text>
+<path d="M118.8,256 v-3.3 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v3.3 z" fill="#257de0"><title>Number of Distinct Template Edits (Median), fifth 1: 56</title></path>
+<text x="154.8" y="240.7" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">56</text>
+<path d="M244.4,256 v-13.7 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v13.7 z" fill="#257de0"><title>Number of Distinct Template Edits (Median), fifth 2: 136</title></path>
+<text x="280.4" y="230.3" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">136</text>
+<path d="M370.0,256 v-43.4 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v43.4 z" fill="#257de0"><title>Number of Distinct Template Edits (Median), fifth 3: 366</title></path>
+<text x="406.0" y="200.6" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">366</text>
+<path d="M495.6,256 v-78.1 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v78.1 z" fill="#257de0"><title>Number of Distinct Template Edits (Median), fifth 4: 634</title></path>
+<text x="531.6" y="165.9" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">634</text>
+<path d="M621.2,256 v-98.6 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v98.6 z" fill="#257de0"><title>Number of Distinct Template Edits (Median), fifth 5: 792</title></path>
+<text x="657.2" y="145.4" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">792</text>
 <text x="154.8" y="274" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">Q1 (fewest)</text>
 <text x="280.4" y="274" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">Q2</text>
 <text x="406.0" y="274" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">Q3</text>
 <text x="531.6" y="274" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">Q4</text>
 <text x="657.2" y="274" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">Q5 (most)</text>
-<text x="28" y="324" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#191919">Task Pass Rate</text>
+<text x="28" y="324" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#191919">Run Pass Rate</text>
 <line x1="92" y1="468.0" x2="720" y2="468.0" stroke="#e4e4e4" stroke-width="1"/>
 <text x="82" y="472.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">0%</text>
 <line x1="92" y1="409.0" x2="720" y2="409.0" stroke="#e4e4e4" stroke-width="1"/>
 <text x="82" y="413.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">50%</text>
 <line x1="92" y1="350.0" x2="720" y2="350.0" stroke="#e4e4e4" stroke-width="1"/>
 <text x="82" y="354.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">100%</text>
-<path d="M118.8,468 v-48.1 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v48.1 z" fill="#257de0"><title>Task Pass Rate, fifth 1: 44%</title></path>
-<text x="154.8" y="407.9" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">44%</text>
-<path d="M244.4,468 v-55.0 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v55.0 z" fill="#257de0"><title>Task Pass Rate, fifth 2: 50%</title></path>
-<text x="280.4" y="401.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">50%</text>
-<path d="M370.0,468 v-30.9 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v30.9 z" fill="#257de0"><title>Task Pass Rate, fifth 3: 30%</title></path>
-<text x="406.0" y="425.1" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">30%</text>
-<path d="M495.6,468 v-25.5 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v25.5 z" fill="#257de0"><title>Task Pass Rate, fifth 4: 25%</title></path>
-<text x="531.6" y="430.5" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">25%</text>
-<path d="M621.2,468 v-12.1 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v12.1 z" fill="#257de0"><title>Task Pass Rate, fifth 5: 14%</title></path>
-<text x="657.2" y="443.9" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">14%</text>
+<path d="M118.8,468 v-55.0 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v55.0 z" fill="#257de0"><title>Run Pass Rate, fifth 1: 50%</title></path>
+<text x="154.8" y="401.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">50%</text>
+<path d="M244.4,468 v-49.2 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v49.2 z" fill="#257de0"><title>Run Pass Rate, fifth 2: 45%</title></path>
+<text x="280.4" y="406.8" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">45%</text>
+<path d="M370.0,468 v-54.0 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v54.0 z" fill="#257de0"><title>Run Pass Rate, fifth 3: 49%</title></path>
+<text x="406.0" y="402.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">49%</text>
+<path d="M495.6,468 v-27.9 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v27.9 z" fill="#257de0"><title>Run Pass Rate, fifth 4: 27%</title></path>
+<text x="531.6" y="428.1" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">27%</text>
+<path d="M621.2,468 v-7.5 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v7.5 z" fill="#257de0"><title>Run Pass Rate, fifth 5: 10%</title></path>
+<text x="657.2" y="448.5" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">10%</text>
 <text x="154.8" y="486" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">Q1 (fewest)</text>
 <text x="280.4" y="486" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">Q2</text>
 <text x="406.0" y="486" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">Q3</text>
 <text x="531.6" y="486" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">Q4</text>
 <text x="657.2" y="486" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">Q5 (most)</text>
-<text x="28" y="536" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#191919">Tasks with Every Output Number Correct</text>
+<text x="28" y="536" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#191919">Runs with Every Output Number Correct</text>
 <line x1="92" y1="680.0" x2="720" y2="680.0" stroke="#e4e4e4" stroke-width="1"/>
 <text x="82" y="684.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">0%</text>
 <line x1="92" y1="621.0" x2="720" y2="621.0" stroke="#e4e4e4" stroke-width="1"/>
 <text x="82" y="625.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">50%</text>
 <line x1="92" y1="562.0" x2="720" y2="562.0" stroke="#e4e4e4" stroke-width="1"/>
 <text x="82" y="566.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="end">100%</text>
-<path d="M118.8,680 v-72.8 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v72.8 z" fill="#257de0"><title>Tasks with Every Output Number Correct, fifth 1: 65%</title></path>
-<text x="154.8" y="595.2" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">65%</text>
-<path d="M244.4,680 v-73.8 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v73.8 z" fill="#257de0"><title>Tasks with Every Output Number Correct, fifth 2: 66%</title></path>
-<text x="280.4" y="594.2" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">66%</text>
-<path d="M370.0,680 v-52.3 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v52.3 z" fill="#257de0"><title>Tasks with Every Output Number Correct, fifth 3: 48%</title></path>
-<text x="406.0" y="615.7" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">48%</text>
-<path d="M495.6,680 v-30.9 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v30.9 z" fill="#257de0"><title>Tasks with Every Output Number Correct, fifth 4: 30%</title></path>
-<text x="531.6" y="637.1" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">30%</text>
-<path d="M621.2,680 v-12.1 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v12.1 z" fill="#257de0"><title>Tasks with Every Output Number Correct, fifth 5: 14%</title></path>
-<text x="657.2" y="655.9" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">14%</text>
+<path d="M118.8,680 v-68.5 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v68.5 z" fill="#257de0"><title>Runs with Every Output Number Correct, fifth 1: 61%</title></path>
+<text x="154.8" y="599.5" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">61%</text>
+<path d="M244.4,680 v-75.3 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v75.3 z" fill="#257de0"><title>Runs with Every Output Number Correct, fifth 2: 67%</title></path>
+<text x="280.4" y="592.7" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">67%</text>
+<path d="M370.0,680 v-69.5 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v69.5 z" fill="#257de0"><title>Runs with Every Output Number Correct, fifth 3: 62%</title></path>
+<text x="406.0" y="598.5" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">62%</text>
+<path d="M495.6,680 v-36.6 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v36.6 z" fill="#257de0"><title>Runs with Every Output Number Correct, fifth 4: 34%</title></path>
+<text x="531.6" y="631.4" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">34%</text>
+<path d="M621.2,680 v-20.9 a4,4 0 0 1 4,-4 h64 a4,4 0 0 1 4,4 v20.9 z" fill="#257de0"><title>Runs with Every Output Number Correct, fifth 5: 21%</title></path>
+<text x="657.2" y="647.1" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">21%</text>
 <text x="154.8" y="698" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">Q1 (fewest)</text>
 <text x="280.4" y="698" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">Q2</text>
 <text x="406.0" y="698" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">Q3</text>
