@@ -60,16 +60,15 @@ While not perfect, we have invested a lot of time into our pipeline to balance b
 
 The breakdown covers all 415 failed runs. A run can fail for more than one reason, so the shares add up to more than 100%.
 
-| Failure mode                                                                                   | Failed runs | Share of failures |
-| ---------------------------------------------------------------------------------------------- | ----------- | ----------------- |
-| Poor formatting (rows squished to be unreadable, mismatched fonts)                             | 310         | 75%               |
-| Unintended downstream impacts (an unasked change that moves the numbers)                       | 69          | 17%               |
-| Numbers don't tie (e.g. a summary tab doesn't match the build)                                 | 60          | 14%               |
-| Stale logic / tabs kept in new build                                                           | 54          | 13%               |
-| Incorrect assumptions (a figure the prompt or the case settles, entered wrong)                 | 51          | 12%               |
-| Audit fix incomplete                                                                           | 12          | 3%                |
-| Incorrect oversimplification (e.g. monthly build converted to annual)                          | 10          | 2%                |
-| Other wrong figures (e.g. working capital or cash at close slightly off, with no single cause) | 149         | 36%               |
+| Failure mode                                                             | Failed runs | Share of failures |
+| ------------------------------------------------------------------------ | ----------- | ----------------- |
+| Modeling error: more than 5% of figures wrong                            | 205         | 49%               |
+| Squished rows (rows squished to be unreadable)                           | 177         | 43%               |
+| Off-convention fonts                                                     | 131         | 32%               |
+| Unintended downstream impacts (an unasked change that moves the numbers) | 69          | 17%               |
+| Numbers don't tie (e.g. a summary tab doesn't match the build)           | 60          | 14%               |
+| Near miss: a few figures wrong (5% or fewer)                             | 58          | 14%               |
+| Stale logic / tabs kept in new build                                     | 54          | 13%               |
 
 Note: In the majority of runs with poor formatting, there are also other errors (such as wrong numerical outputs). Removing the squished-row rule lifts the pass rate from 37% to 44% (46 more of 657 runs). In other words, most runs do not fail because of formatting alone.
 
